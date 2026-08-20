@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WeatherPulse — a clean real-time weather dashboard powered by a public REST API.">
+  <title>WeatherPulse | Real-Time Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="WeatherPulse home">
+        <span class="brand-mark">◒</span>
+        <span>Weather<span>Pulse</span></span>
+      </a>
+      <span class="status"><i></i> LIVE WEATHER</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">REAL-TIME WEATHER INTELLIGENCE</p>
+        <h1>Know your sky.<br><span>Plan your day.</span></h1>
+        <p class="hero-copy">Search any city to see live temperature, humidity, wind and atmospheric conditions in one focused dashboard.</p>
+
+        <form id="searchForm" class="search-bar" novalidate>
+          <label for="cityInput" class="sr-only">City name</label>
+          <input id="cityInput" type="search" placeholder="Search a city, e.g. Bengaluru" autocomplete="off">
+          <button type="submit" aria-label="Search weather">Search <span>↗</span></button>
+        </form>
+        <p id="searchHint" class="search-hint">Try: Bengaluru · London · Tokyo · New York</p>
+      </section>
+
+      <section id="message" class="message" aria-live="polite"></section>
+
+      <section id="weatherPanel" class="weather-panel hidden" aria-label="Weather results">
+        <div class="location-row">
+          <div>
+            <p class="eyebrow">CURRENT CONDITIONS</p>
+            <h2 id="cityName">—</h2>
+            <p id="condition" class="condition">—</p>
+          </div>
+          <div id="weatherIcon" class="weather-icon" aria-hidden="true">☀</div>
+        </div>
+
+        <div class="temperature-card">
+          <div class="temperature">
+            <span id="temperature">—</span><sup>°C</sup>
+          </div>
+          <p id="feelsLike">Feels like —°C</p>
+        </div>
+
+        <div class="metrics">
+          <article class="metric">
+            <span class="metric-icon">💧</span>
+            <div><small>HUMIDITY</small><strong id="humidity">—</strong></div>
+            <span class="metric-unit">%</span>
+          </article>
+          <article class="metric">
+            <span class="metric-icon">〰</span>
+            <div><small>WIND SPEED</small><strong id="wind">—</strong></div>
+            <span class="metric-unit">m/s</span>
+          </article>
+          <article class="metric">
+            <span class="metric-icon">◉</span>
+            <div><small>PRESSURE</small><strong id="pressure">—</strong></div>
+            <span class="metric-unit">hPa</span>
+          </article>
+          <article class="metric">
+            <span class="metric-icon">◒</span>
+            <div><small>VISIBILITY</small><strong id="visibility">—</strong></div>
+            <span class="metric-unit">km</span>
+          </article>
+        </div>
+
+        <div class="detail-strip">
+          <span>Last updated <strong id="updated">—</strong></span>
+          <span id="coordinates">—</span>
+        </div>
+      </section>
+
+      <section class="feature-note">
+        <div class="feature-symbol">⌁</div>
+        <div>
+          <strong>Simple by design.</strong>
+          <p>Fast search, clear metrics and graceful error handling — no unnecessary clutter.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>WEATHERPULSE</span>
+      <span>Powered by OpenWeather</span>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
